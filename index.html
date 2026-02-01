@@ -1,0 +1,4736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adhkar de la mañana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+    <style>
+
+        /* الدعوة */
+        .intro-arabic.call {
+          text-align: center;
+          font-family: "Amiri", serif;
+          font-size: 1.1em;
+          font-weight: bold;
+          color: #2E7D32;
+          line-height: 1.6;
+          margin-bottom: 10px;
+        }
+
+        /* الإسباني */
+        .intro-es {
+          text-align: center;
+          font-size: 0.98em;
+          font-weight: 600;
+          color: #444;
+          line-height: 1.55;
+          margin-bottom: 20px; /* مسافة محسوبة قبل الأزرار */
+        }
+
+        /* مسافة قبل الأيقونات / الأزرار */
+        .intro-space {
+          margin-bottom: 30px;
+        }
+
+                body{
+                  margin:0;
+                  padding:16px 10px;
+                  background:#1B5E20;
+                  font-family:Arial,sans-serif
+                }
+
+                .card{
+                  max-width:780px;
+                  margin:auto;
+                  background:#F6F3EA;
+                  border-radius:24px;
+                  padding:28px 40px;
+                  position:relative;
+                  overflow:hidden;
+                  box-shadow:0 20px 45px rgba(0,0,0,.4)
+                }
+
+                .card::before{
+                  content:"";
+                  position:absolute;
+                  inset:0;
+                  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='none' stroke='%232E5D34' stroke-width='2.6'><polygon points='100,8 135,42 185,55 165,95 192,128 148,140 130,185 100,160 70,185 52,140 8,128 35,95 15,55 65,42'/></g></svg>");
+                  background-repeat:repeat;
+                  background-size:160px 160px;
+                  opacity:.45;
+                  mask-image:radial-gradient(circle at center,transparent 0%,transparent 55%,black 80%,black 100%)
+
+                }
+
+                .content{position:relative;z-index:2}
+                .card *{
+                  position:relative;
+                  z-index:2;
+                }
+
+
+
+                .header{
+                  text-align:center;
+                  font-size:22px;
+                  font-weight:bold;
+                  color:#1B5E20;
+                  margin-bottom:16px
+                }
+
+                .arabic{
+          font-family: 'Amiri', serif;
+          font-size: 17px;
+          direction: rtl;
+          text-align: center;
+          line-height: 2.1;
+          margin-bottom: 4px;
+        }
+
+
+                .section{margin-bottom:22px}
+
+                .label{
+                  font-size:15px;
+                  font-weight:bold;
+                  color:#1B5E20;
+                  margin-bottom:6px
+                }
+
+                .text{
+                  font-size:14px;
+                  line-height:1.7;
+                  color:#333;
+                  opacity:0.88;
+                }
+
+                .repeat{font-weight:bold;margin-top:10px}
+
+                .counter{text-align:center;margin-top:20px}
+
+                .counter button{
+                  width:70px;
+                  height:70px;
+                  border-radius:50%;
+                  border:none;
+                  background:#2E7D32;
+                  color:#fff;
+                  font-size:28px;
+                  cursor:pointer
+                }
+
+                .count{margin-top:10px;font-weight:bold}
+                .done{color:#2E7D32;font-weight:bold;margin-top:6px}
+
+                .page{display:none}
+                .page.active{display:block}
+
+.home-options{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* صفّين */
+  gap: 18px;
+}
+
+
+.home-options button.active {
+  background: #1B5E20;
+  box-shadow: 0 0 0 3px #A5D6A7;
+  transform: scale(1.03);
+}
+
+                .home-options button{
+  padding:25px 10px;
+  border-radius:18px;
+  border:none;
+  background:#2E7D32;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  position: relative; /* ← أضفه هنا بالضبط */
+}
+
+
+                .home-options span{
+                  font-size:28px;
+                  display:block;
+                  margin-bottom:8px
+                }
+
+.time-hint{
+  text-align:center;
+  font-size:14px;
+  color:#2E7D32;
+  margin-bottom:14px;
+  font-weight:600;
+}
+
+.home-options button.active::before,
+.home-options button.active::after{
+  position:absolute;
+  top:10px;
+  background:#2E7D32;
+  color:#fff;
+  font-size:11px;
+  padding:4px 8px;
+  border-radius:12px;
+  font-weight:600;
+  white-space:nowrap;
+}
+
+/* العربية — يمين */
+.home-options button.active::after{
+  content:"موصى به الآن";
+  right:10px;
+  direction:rtl;
+}
+
+/* الإسبانية — يسار */
+.home-options button.active::before{
+  content:"Recomendado";
+  left:10px;
+  direction:ltr;
+}
+
+.time-hint{
+  text-align:center;
+  margin-bottom:14px;
+  line-height:1.4;
+}
+
+.hint-ar{
+  font-size:14px;
+  font-weight:600;
+  color:#1B5E20;
+}
+
+.hint-es{
+  font-size:13px;
+  color:#2E7D32;
+  margin-top:4px;
+}
+
+/* موبايل صغير */
+@media (max-width:480px){
+  .hint-ar{
+    font-size:13px;
+  }
+  .hint-es{
+    font-size:12px;
+  }
+}
+@media (max-width: 480px){
+  .home-options button.active::before,
+  .home-options button.active::after{
+    font-size:9px;
+    padding:2px 6px;
+    top:6px;
+  }
+}
+@media (max-width: 480px){
+  .home-options button.active{
+    padding-top:45px;
+  }
+}
+/* ====== MOBILE FIX ONLY ====== */
+@media (max-width: 480px){
+
+  /* نعيد تموضع الشارة للموبايل فقط */
+  .home-options button.active::before,
+  .home-options button.active::after{
+    left:50%;
+    right:auto;
+    transform:translateX(-50%);
+    text-align:center;
+    font-size:10px;
+    padding:3px 8px;
+  }
+
+  /* العربي فوق */
+  .home-options button.active::after{
+    top:8px;
+  }
+
+  /* الإسباني تحت */
+  .home-options button.active::before{
+    top:26px;
+  }
+
+  /* نعطي مساحة للنص داخل الزر */
+  .home-options button.active{
+    padding-top:55px;
+  }
+}
+
+                /* أزرار التنقل */
+                .nav{
+                  margin-top:30px;
+                  display:flex;
+                  justify-content:space-between;
+                  align-items:center;
+                  gap:12px
+                }
+
+                .nav button{
+                  min-width:120px;
+                  height:52px;
+                  padding:0 14px;
+                  border:none;
+                  border-radius:12px;
+                  background:#1B5E20;
+                  color:#fff;
+                  cursor:pointer;
+                  display:flex;
+                  align-items:center;
+                  justify-content:center;
+                  gap:6px;
+                  font-size:16px;
+                  white-space:nowrap
+                }
+
+                /* ================= MOBILE ================= */
+                @media (max-width: 768px){
+
+                  body{
+                    padding:20px 8px;
+                  }
+
+                  .card{
+  padding:20px 14px;   /* بدل 30px 20px */
+  border-radius:20px;
+}
+
+                  .header{
+                    font-size:20px;
+                  }
+
+/* تغميق خط الأذكار – موبايل فقط */
+.arabic{
+  color:#111;
+  font-weight:600;
+}
+
+.text{
+  color:#222;
+  font-weight:500;
+}
+
+                  @media (max-width:768px){
+          .arabic{
+  font-size:15px;   /* كان 16 */
+  line-height:1.9;  /* كان 2 */
+}
+        }
+
+
+                 @media (max-width:768px){
+                  .text{
+  font-size:13px;   /* كان 14 */
+  line-height:1.55;
+}
+                }
+
+
+                 .home-options{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr); /* صفّين */
+  gap:12px; /* مسافة أقل */
+}
+
+.home-options button{
+  width:100%;
+  font-size:14px;      /* تصغير النص */
+  padding:16px 10px;   /* تصغير الزر */
+  border-radius:16px;
+}
+
+.home-options span{
+  font-size:26px;      /* تصغير الأيقونة */
+  margin-bottom:6px;
+}
+
+
+                  .counter button{
+                    width:80px;
+                    height:80px;
+                    font-size:34px;
+                  }
+
+                  .nav{
+                    justify-content:center;
+                    gap:14px;
+                  }
+
+                  .nav button{
+                    min-width:110px;
+                    height:50px;
+                    font-size:15px;
+                  }
+                }
+
+.top-actions{
+  display:flex;
+  justify-content:flex-end;
+  margin-bottom:16px;
+}
+
+.top-btn{
+  padding:12px 22px;
+  border:none;
+  border-radius:14px;
+  background:#2E7D32;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  line-height:1.2;
+}
+
+.top-btn:active{
+  opacity:0.85;
+}
+
+.top-btn .ar{
+  font-size:15px;
+  font-weight:600;
+}
+
+.top-btn .es{
+  font-size:12px;
+  opacity:0.85;
+}
+/* ====== TASBIH ICON ====== */
+.tasbih-wrapper{
+  display:flex;
+  justify-content:center;
+  margin-top:28px;
+}
+
+.tasbih-btn{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  border:none;
+
+  /* نفس ألوان العداد */
+  background:linear-gradient(145deg, #2E7D32, #F6F3EA);
+
+  color:#1B5E20;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+
+  cursor:pointer;
+
+  box-shadow:
+    inset 0 0 0 3px #2E7D32,
+    0 6px 14px rgba(0,0,0,.25);
+}
+
+.tasbih-ar{
+  font-family:'Amiri', serif;
+  font-size:14px;
+  font-weight:700;
+}
+
+.tasbih-es{
+  font-size:11px;
+  margin-top:4px;
+  opacity:.85;
+}
+
+/* موبايل */
+@media (max-width:480px){
+  .tasbih-btn{
+    width:130px;
+    height:130px;
+  }
+  .tasbih-ar{
+    font-size:15px;
+  }
+  .tasbih-es{
+    font-size:12px;
+  }
+}
+/* ===== TASBIH PAGE ===== */
+.tasbih-counter{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:40px;
+}
+
+#tasbihNumber{
+  font-size:38px;
+  font-weight:700;
+  color:#1B5E20;
+  margin-bottom:18px;
+}
+
+.tasbih-counter button{
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  border:none;
+
+  /* مزج أخضر + بيج */
+  background:linear-gradient(145deg, #2E7D32, #F6F3EA);
+
+  color:#1B5E20;
+  font-size:28px;
+  font-weight:700;
+
+  box-shadow:
+    inset 0 0 0 3px #2E7D32,
+    0 6px 14px rgba(0,0,0,.25);
+
+  margin-bottom:14px;
+}
+
+.tasbih-counter .reset{
+  width:auto;
+  height:auto;
+  padding:10px 22px;
+  border-radius:14px;
+  font-size:15px;
+}
+/* ===== الذكر النشط ===== */
+.active-dhikr{
+  background:#2E7D32;          /* أخضر */
+  border:2px solid #1B5E20;
+  border-radius:16px;
+  padding:16px 12px;
+  margin:20px auto 26px;
+  text-align:center;
+  font-family:'Amiri', serif;
+  font-size:18px;
+  color:#F6F3EA;               /* نص بيج */
+  line-height:1.9;
+  max-width:90%;
+  min-height:70px;             /* يبقى ظاهر حتى لو فاضي */
+}
+
+/* ===== بطاقات الأذكار ===== */
+.dhikr-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:24px;
+}
+
+.dhikr-list button{
+  background:#F6F3EA;
+  border:2px solid #2E7D32;
+  border-radius:14px;
+  padding:12px 10px;
+  font-family:'Amiri', serif;
+  font-size:15px;
+  color:#1B5E20;
+  cursor:pointer;
+  line-height:1.7;
+}
+
+.dhikr-list button.active{
+  background:#2E7D32;
+  color:#F6F3EA;
+}
+/* زر الوضع الليلي */
+.icon-btn{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:none;
+  background:#1B5E20;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+    box-shadow: inset 0 0 0 2px #A5D6A7;
+}
+
+/* ===== الوضع الليلي ===== */
+body.dark{
+  background:#2f7a35;
+}
+
+body.dark .card{
+  background:#111;
+  color:#eee;
+}
+
+body.dark .header,
+body.dark .label,
+body.dark .hint-ar{
+  color:#A5D6A7;
+}
+
+body.dark .text,
+body.dark .intro-es{
+  color:#ccc;
+}
+#darkToggle{
+  font-size:22px;
+  cursor:pointer;
+  user-select:none;
+  color:#FFD54F;
+}
+body.dark .arabic{
+  color:#F6F3EA;
+}
+
+    </style>
+</head>
+<body>
+
+
+<div class="card"><div class="content">
+
+
+
+    <!-- الصفحة الرئيسية -->
+    <div class="page active">
+
+        <div class="top-actions">
+
+    <span id="darkToggle" onclick="toggleTheme()" title="الوضع الليلي">
+  🌙
+</span>
+
+
+    <button class="top-btn" id="shareBtn">
+        <span class="ar">مشاركة</span>
+        <span class="es">Compartir</span>
+    </button>
+
+</div>
+
+
+
+
+        <!-- الدعوة -->
+        <div class="intro-arabic call">
+    <p>
+        حَصِّنْ نَفْسَكَ بِذِكْرِ اللَّهِ
+    </p>
+</div>
+
+<div id="timeHint" class="time-hint"></div>
+
+        <!-- الإسباني -->
+        <div class="intro-es intro-space">
+            Protéggete con el recuerdo de Allah.
+        </div>
+       
+        <div id="timeHint" class="time-hint"></div>
+
+        <div class="home-options">
+
+    <button id="morningBtn" onclick="goManana()">
+        <span>🌅</span>
+        <div class="arabic">أذكار الصباح</div>
+        <div class="spanish">Adhkar de la mañana</div>
+    </button>
+
+    <button id="eveningBtn" onclick="goTarde()">
+        <span>🌇</span>
+        <div class="arabic">أذكار المساء</div>
+        <div class="spanish">Adhkar de la tarde</div>
+    </button>
+
+    <button disabled>
+        <span>🌙</span>
+        <div class="arabic">أذكار قبل النوم</div>
+        <div class="spanish">Adhkar antes de dormir</div>
+    </button>
+
+    <button onclick="goSalat()">
+        <span>🕌</span>
+        <div class="arabic">أذكار بعد الصلاة</div>
+        <div class="spanish">Adhkar después de la salat</div>
+    </button>
+
+</div>
+
+<!-- ===== أيقونة السبحة الإلكترونية ===== -->
+<div class="tasbih-wrapper">
+    <button class="tasbih-btn" onclick="goTasbih()">
+        <div class="tasbih-ar">السبحة الإلكترونية</div>
+        <div class="tasbih-es">Tasbih Digital</div>
+    </button>
+</div>
+
+    </div>
+
+    <!-- ================= أذكار الصباح  ================= -->
+
+    <!-- ================= ذكر 1 ================= -->
+    <div class="page" data-section="manana" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ<br>
+            اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.
+        </div>
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-1" preload="auto">
+                <source src="ELKURSI.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-1"
+                    onclick="toggleAudio(this)"
+                    style="
+      padding:12px 26px;
+      border:none;
+      border-radius:16px;
+      background:#2E7D32;
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+    ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+
+
+
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+
+            Allah, no hay divinidad excepto Él, el Viviente, el Sustentador.
+            No Le toman ni somnolencia ni sueño.
+            Suyo es cuanto hay en los cielos y cuanto hay en la tierra.
+            ¿Quién puede interceder ante Él sino con Su permiso?
+            Conoce lo que hay delante de ellos y lo que hay detrás de ellos,
+            y no abarcan nada de Su conocimiento excepto lo que Él quiere.
+            Su Trono se extiende sobre los cielos y la tierra,
+            y no Le pesa preservarlos.
+            Y Él es el Altísimo, el Inmenso.
+
+        </div></div>
+
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+
+            Allahu la ilaha illa huwa, al-háyyul-qayyúm.
+            La ta’judhuhu sinatun wa la naúm.
+            Lahu ma fis-samawáti wa ma fil-ard.
+            Man dhal-ladhí yashfa‘u ‘indahu illa bi idhnih.
+            Ya‘lamu ma bayna aydíhim wa ma jalfahum,
+            wa la yuhitúna bisháyin min ‘ilmihi illa bima sha’.
+            Wasi‘a kursíyuhu as-samawáti wal-ard,
+            wa la ya’úduhu hifdhuhuma,
+            wa huwa al-‘Aliyyul-‘Adhím.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+
+    </div>
+
+    <!-- ================= ذكر 2 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾
+            ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾
+            لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾
+            وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴿٤﴾
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-2" preload="auto">
+                <source src="ELEJLAS.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-2"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Di: Él es Allah, Uno. Allah es el Absoluto.
+                No engendra ni fue engendrado, y no hay nada comparable a Él.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Bismil-lāhi ar-Raḥmāni ar-Raḥīm.
+
+                Qul huwa Allāhu aḥad.
+                Allāhu aṣ-Ṣamad.
+                Lam yalid wa lam yūlad.
+                Wa lam yakun lahu kufuwan aḥad.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 veces</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+    </div>
+
+
+    <!-- ================= ذكر 3 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾
+            مِن شَرِّ مَا خَلَقَ ﴿٢﴾
+            وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾
+            وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾
+            وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾</div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-3" preload="auto">
+                <source src="ELFALAQ.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-3"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Di: Me refugio en el Señor del alba,
+            del mal de lo que ha creado,
+            del mal de la oscuridad cuando se extiende,
+            del mal de quienes soplan en los nudos,
+            y del mal del envidioso cuando envidia.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Bismillahi arrahmani arrahim.
+
+            Qul a‘udhu birabbi al-falaq.
+            Min sharri ma khalaq.
+            Wa min sharri ghasiqin idha waqab.
+            Wa min sharri an-naffathati fil-‘uqad.
+            Wa min sharri hasidin idha hasad.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(currentPage - 1)">Anterior</button><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+    </div>
+
+    <!-- ================= ذكر 4 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾
+            مَلِكِ ٱلنَّاسِ ﴿٢﴾
+            إِلَٰهِ ٱلنَّاسِ ﴿٣﴾
+            مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾
+            ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾
+            مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾</div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-4" preload="auto">
+                <source src="ELNAS.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-4"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Di: Me refugio en el Señor de la humanidad,
+            el Soberano de la humanidad,
+            el Dios de la humanidad,
+            del mal del susurrador que se retira,
+            que susurra en los corazones de las personas,
+            ya sea de los genios o de los seres humanos.
+
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Bismillahi arrahmani arrahim.
+
+            Qul a‘udhu birabbi an-nas.
+            Maliki an-nas.
+            Ilahi an-nas.
+            Min sharri al-waswasi al-khannas.
+            Alladhi yuwaswisu fi suduri an-nas.
+            Mina al-jinnati wa an-nas.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(currentPage - 1)">Anterior</button><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+    </div>
+
+    <!-- ================= ذكر 5 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            أَصْـبَحْنا وَأَصْـبَحَ المُـلْكُ لله وَالحَمدُ لله،
+            لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ،
+            لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير،
+            رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذا اليوم وَخَـيرَ ما بَعْـدَه،
+            وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هـذا اليوم وَشَرِّ ما بَعْـدَه،
+            رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر،
+            رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-5" preload="auto">
+                <source src="05.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-5"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Hemos amanecido y el dominio pertenece a Allah, y a Él es la alabanza.
+                No hay divinidad excepto Allah, Único, sin asociado.
+                Suyo es el reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas.
+                Señor mío, te pido el bien que hay en este día y el bien que viene después de él,
+                y me refugio en Ti del mal que hay en este día y del mal que viene después de él.
+                Señor mío, me refugio en Ti de la pereza y de una mala vejez,
+                y me refugio en Ti del castigo del Fuego y del castigo de la tumba.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Asbahna wa asbaha al-mulku lillahi wal-hamdu lillah,
+                la ilaha illa Allah wahdahu la sharika lah,
+                lahu al-mulku wa lahu al-hamd wa huwa ‘ala kulli shay’in qadir.
+                Rabbi as’aluka khayra ma fi hadha al-yawm wa khayra ma ba‘dah,
+                wa a‘udhu bika min sharri ma fi hadha al-yawm wa sharri ma ba‘dah.
+                Rabbi a‘udhu bika minal-kasal wa su’i al-kibar,
+                rabbi a‘udhu bika min ‘adhabin fin-nar wa ‘adhabin fil-qabr.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الخامس -->
+
+
+    <!-- ================= ذكر 6 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            للّهُـمَّ بِكَ أَصْـبَحْنا وَبِكَ أَمْسَـينا ، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ النُّـشُور.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-6" preload="auto">
+                <source src="06.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-6"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, por Ti hemos amanecido y por Ti anochecemos,
+                por Ti vivimos y por Ti morimos,
+                y a Ti será la resurrección.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma bika asbahná wa bika amsaynâ,
+                wa bika nahyá wa bika namút,
+                wa ilayka an-nushúr.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر السادس -->
+
+
+
+    <!-- ================= ذكر 7 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            اللّهُـمَّ ما أَصْبَـَحَ بي مِـنْ نِعْـمَةٍ أَو بِأَحَـدٍ مِـنْ خَلْـقِك ، فَمِـنْكَ وَحْـدَكَ لا شريكَ لَـك ، فَلَـكَ الْحَمْـدُ وَلَـكَ الشُّكْـر.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-7" preload="auto">
+                <source src="07.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-7"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, Tú eres mi Señor, no hay divinidad excepto Tú.
+                Oh Allah, cualquier bendición con la que haya amanecido,
+                ya sea en mí o en cualquiera de Tu creación,
+                proviene solo de Ti, sin asociado.
+                A Ti pertenece toda la alabanza y a Ti pertenece todo el agradecimiento.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma má asbaha bí min ni‘matin aw bi’ahadin min jalkik,
+                fa minka wahdaka la sharíka lak,
+                fa laka al-hamd wa laka ash-shukr.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر السابع -->
+
+    <!-- ================= ذكر 8 ================= -->
+
+    <div class="page" data-max="4">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ إِنِّـي أَصْبَـحْتُ أُشْـهِدُك ، وَأُشْـهِدُ حَمَلَـةَ عَـرْشِـك ، وَمَلَائِكَتَكَ ، وَجَمـيعَ خَلْـقِك ، أَنَّـكَ أَنْـتَ اللهُ لا إلهَ إلاّ أَنْـتَ وَحْـدَكَ لا شَريكَ لَـك ، وَأَنَّ ُ مُحَمّـداً عَبْـدُكَ وَرَسـولُـك.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-8" preload="auto">
+                <source src="08.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-8"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, ciertamente he amanecido y te tomo por testigo,
+                y tomo por testigos a los portadores de Tu Trono,
+                a Tus ángeles y a toda Tu creación,
+                de que Tú eres Allah, no hay divinidad excepto Tú,
+                Único, sin asociado,
+                y que Muhammad es Tu siervo y Tu Mensajero.
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma inní asbahtu ush-hiduka,
+                wa ush-hidu hamalata ‘arshik,
+                wa mala’ikatak,
+                wa yamí‘a jalkik,
+                annaka anta Allahu la ilaha illa anta,
+                wahdaka la sharíka lak,
+                wa anna Muhammadan ‘abduka wa rasúluka.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 4 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 4</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر الثامن -->
+
+
+    <!-- ================= ذكر 9 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ ، خَلَقْتَنـي وَأَنا عَبْـدُك ، وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت ، أَعـوذُبِكَ مِنْ شَـرِّ ما صَنَـعْت ، أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفـِرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ .
+        </div>
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-9" preload="auto">
+                <source src="09.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-9"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, Tú eres mi Señor, no hay divinidad excepto Tú.
+                Tú me creaste y yo soy Tu siervo.
+                Permanezco fiel a Tu pacto y a Tu promesa en la medida de mis capacidades.
+                Me refugio en Ti del mal que he cometido.
+                Reconozco ante Ti Tus bendiciones sobre mí y reconozco mis pecados,
+                así que perdóname, pues nadie perdona los pecados excepto Tú.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma anta rabbí, la ilaha illa anta,
+                jalaqtaní wa aná ‘abduk,
+                wa aná ‘alá ‘ahdika wa wa‘dika ma istata‘t,
+                a‘udhu bika min sharri ma sana‘t,
+                abú’u laka bini‘matika ‘alayya wa abú’u bidhanbí,
+                faghfir lí fa’innahu la yaghfiru adh-dhunúba illa anta.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر التاسع -->
+
+    <!-- ================= ذكر 10 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في الدُّنْـيا وَالآخِـرَة ، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في ديني وَدُنْـيايَ وَأهْـلي وَمالـي ، اللّهُـمَّ اسْتُـرْ عـوْراتي وَآمِـنْ رَوْعاتـي ، اللّهُـمَّ احْفَظْـني مِن بَـينِ يَدَيَّ وَمِن خَلْفـي وَعَن يَمـيني وَعَن شِمـالي ، وَمِن فَوْقـي ، وَأَعـوذُ بِعَظَمَـتِكَ أَن أُغْـتالَ مِن تَحْتـي.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-10" preload="auto">
+                <source src="10.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-10"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, te pido el perdón y el bienestar en esta vida y en la otra.
+                Oh Allah, te pido el perdón y el bienestar en mi religión, en mi vida mundanal, en mi familia y en mis bienes.
+                Oh Allah, cubre mis faltas y tranquiliza mis temores.
+                Oh Allah, protégeme por delante de mí y por detrás, por mi derecha y por mi izquierda, y por encima de mí;
+                y me refugio en Tu grandeza de ser destruido desde debajo de mí.
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma inní as’aluka al-‘afwa wa al-‘áfiyata fid-dunyá wal-ájira,
+                Allahumma inní as’aluka al-‘afwa wa al-‘áfiyata fī dīnī wa dunyáya wa ahlí wa málī,
+                Allahumma ustur ‘awrátī wa ámin raw‘átī,
+                Allahumma ihfadhní min bayni yadayya wa min jalfī,
+                wa ‘an yamíní wa ‘an shimálī wa min fawqī,
+                wa a‘údhu bi‘adhámatika an ughtála min tahtī.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر العاشر -->
+
+
+
+    <!-- ================= ذكر 11 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ عافِـني في بَدَنـي ، اللّهُـمَّ عافِـني في سَمْـعي ، اللّهُـمَّ عافِـني في بَصَـري ، لا إلهَ إلاّ أَنْـتَ.
+
+            اللّهُـمَّ إِنّـي أَعـوذُ بِكَ مِنَ الْكُـفر ، وَالفَـقْر ، وَأَعـوذُ بِكَ مِنْ عَذابِ القَـبْر ، لا إلهَ إلاّ أَنْـتَ.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-11" preload="auto">
+                <source src="11.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-11"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, concédeme bienestar en mi cuerpo.
+                Oh Allah, concédeme bienestar en mi oído.
+                Oh Allah, concédeme bienestar en mi vista.
+                No hay divinidad excepto Tú.
+
+                Oh Allah, me refugio en Ti de la incredulidad y de la pobreza,
+                y me refugio en Ti del castigo de la tumba.
+                No hay divinidad excepto Tú.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma ‘áfiní fī badaní,
+                Allahumma ‘áfiní fī sam‘í,
+                Allahumma ‘áfiní fī basarí,
+                la ilaha illa anta.
+
+                Allahumma inní a‘údhu bika mina al-kufr wa al-faqr,
+                wa a‘údhu bika min ‘adhábi al-qabr,
+                la ilaha illa anta.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الحادي عشر -->
+
+    <!-- ================= ذكر 12 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَـرْفَةَ عَيْنٍ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-12" preload="auto">
+                <source src="12.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-12"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Viviente, oh Sustentador, por Tu misericordia busco auxilio.
+                Corrige para mí todos mis asuntos
+                y no me abandones a mí mismo ni siquiera por el parpadeo de un ojo.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Yá Háyyu yá Qayyúm,
+                birahmatika astaghíth,
+                aslih lí sha’ní kullah,
+                wa la takilní ilá nafsí tarfata ‘ayn.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثاني عشر -->
+
+    <!-- ================= ذكر 13 ================= -->
+
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-13" preload="auto">
+                <source src="13.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-13"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                En el nombre de Allah, con cuyo Nombre nada puede causar daño en la tierra ni en el cielo, y Él es el Omnioyente, el Omnisciente.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Bismil-lahi alladhí la yadúrru ma‘a ismihi sháy’un fil-ardi wa la fis-samá’, wa huwa as-samí‘u al-‘alím.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر الثالث عشر -->
+
+
+    <!-- ================= ذكر 14 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ صلى الله عليه وسلم نَبِيّـاً.
+        </div>
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-14" preload="auto">
+                <source src="14.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-14"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Estoy complacido con Allah como mi Señor,
+                con el Islam como mi religión,
+                y con Muhammad —que Allah le bendiga y le conceda paz— como mi Profeta.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Radítu billáhi rabban,
+                wa bil-islámi dínan,
+                wa bi-Muhámmadin salla Allahu ‘alayhi wa sallama nabíyyan.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(13)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(15)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الرابع عشر -->
+
+    <!-- ================= ذكر 15 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            سُبْحـانَ اللهِ وَبِحَمْـدِهِ عَدَدَ خَلْـقِه ، وَرِضـا نَفْسِـه ، وَزِنَـةَ عَـرْشِـه ، وَمِـدادَ كَلِمـاتِـه.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-15" preload="auto">
+                <source src="15.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-15"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Glorificado sea Allah y alabado sea,
+            tantas veces como el número de Su creación,
+            conforme a Su complacencia,
+            con el peso de Su Trono,
+            y con la extensión de Sus palabras.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Subhána Allahi wa bihamdih,
+            ‘adada jalkih,
+            wa ridá nafsih,
+            wa zinata ‘arshih,
+            wa midáda kalimátih.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(14)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(16)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السادس عشر -->
+
+    <!-- ================= ذكر 16 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-16" preload="auto">
+                <source src="16.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-16"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, te pido un conocimiento beneficioso, un sustento bueno y obras aceptadas.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inní as’aluka ‘ilman náfi‘an,
+            wa rizqan táyyiban,
+            wa ‘amalan mutaqábbalan.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(15)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(17)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السادس عشر -->
+
+
+    <!-- ================= ذكر 17 ================= -->
+    <div class="page" data-max="7">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-17" preload="auto">
+                <source src="17.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-17"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Allah me es suficiente; no hay divinidad excepto Él.
+            En Él confío, y Él es el Señor del Trono Majestuoso.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Hasbiyalláhu lá iláha illá huwa,
+            ‘aláihi tawakkáltu,
+            wa huwa rabbu al-‘árshi al-‘adhím.
+        </div></div>
+        <div class="repeat">Repeticiones: 7 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 7</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(16)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(18)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السابع عشر -->
+
+
+    <!-- ================= ذكر 18 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَعـوذُ بِكَلِمـاتِ اللّهِ التّـامّـاتِ مِنْ شَـرِّ ما خَلَـق.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-18" preload="auto">
+                <source src="18.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-18"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Me refugio en las palabras perfectas de Allah
+            del mal de todo lo que Él ha creado.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            A‘údhu bi kalimáti-lláhi at-támmáti
+            min sharri má jalaq.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(17)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(19)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثامن عشر -->
+
+    <!-- ================= ذكر 19 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَصْبَـحْـنا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-19" preload="auto">
+                <source src="19.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-19"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Hemos amanecido sobre la fitrah del Islam,
+            sobre la palabra del monoteísmo,
+            sobre la religión de nuestro Profeta Muhammad ﷺ,
+            y sobre la religión de nuestro padre Ibrahim,
+            inclinados al monoteísmo, musulmanes,
+            y no de los asociadores.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Asbahná ‘alá fitrati al-islám,
+            wa ‘alá kalimati al-ijlás,
+            wa ‘alá díni nabiyyiná Muhammad ﷺ,
+            wa ‘alá millati abíná Ibráhíma hanífan musliman
+            wa má kána mina al-mushrikín.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(18)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(20)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر التاسع عشر -->
+
+    <!-- ================= ذكر 20 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ عالِـمَ الغَـيْبِ وَالشّـهادَةِ فاطِـرَ السّماواتِ وَالأرْضِ رَبَّ كـلِّ شَـيءٍ وَمَليـكَه ، أَشْهَـدُ أَنْ لا إِلـهَ إِلاّ أَنْت ، أَعـوذُ بِكَ مِن شَـرِّ نَفْسـي وَمِن شَـرِّ الشَّيْـطانِ وَشِرْكِهِ ، وَأَنْ أَقْتَـرِفَ عَلـى نَفْسـي سوءاً أَوْ أَجُـرَّهُ إِلـى مُسْـلِم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-20" preload="auto">
+                <source src="20.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-20"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, Conocedor de lo oculto y de lo visible,
+            Creador de los cielos y de la tierra,
+            Señor y Dueño de todo.
+            Atestiguo que no hay divinidad excepto Tú.
+            Me refugio en Ti del mal de mi propia alma
+            y del mal de Shaytán y de su incitación al politeísmo,
+            y de cometer un mal contra mí mismo
+            o arrastrarlo hacia un musulmán.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma ‘álima al-ghaybi wa ash-shahádah,
+            fátira as-samawáti wal-ard,
+            rabba kulli sháy’in wa malíkah,
+            ash-hadu an la ilaha illa anta,
+            a‘údhu bika min sharri nafsí
+            wa min sharri ash-shaytáni wa shirkih,
+            wa an aqtarifa ‘alá nafsí sú’an
+            aw ajurrahu ilá muslim.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(19)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(21)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر العشرون -->
+
+    <!-- ================= ذكر 21 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ،
+            وَأَعُوذُ بِكَ مِنْ الْعَجْزِ وَالْكَسَلِ،
+            وَأَعُوذُ بِكَ مِنْ الْجُبْنِ وَالْبُخْلِ،
+            وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ،
+            وَقَهْرِ الرِّجَالِ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-21" preload="auto">
+                <source src="21.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-21"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, me refugio en Ti del agobio y la tristeza,
+            y me refugio en Ti de la incapacidad y la pereza,
+            y me refugio en Ti de la cobardía y la avaricia,
+            y me refugio en Ti del peso de las deudas
+            y de la opresión de los hombres.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inní a‘údhu bika mina al-hammi wa al-hazan,
+            wa a‘údhu bika mina al-‘ajzi wa al-kasal,
+            wa a‘údhu bika mina al-jubni wa al-bukhl,
+            wa a‘údhu bika min ghalabati ad-dayn,
+            wa qahri ar-rijál.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(20)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(22)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الحادي والعشرون -->
+
+    <!-- ================= ذكر 22 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ،
+            وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-22" preload="auto">
+                <source src="22.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-22"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, nos refugiamos en Ti de asociar contigo algo que sabemos,
+            y te pedimos perdón por aquello que no sabemos.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inná na‘údhu bika min an nushrika bika shay’an na‘lamuh,
+            wa nastaghfiruka limá la na‘lamuh.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(21)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(23)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثاني والعشرون -->
+
+    <!-- ================= ذكر 23 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَصْبَـحْـنا وَأَصْبَـحْ المُـلكُ للهِ رَبِّ العـالَمـين،
+            اللّهُـمَّ إِنِّـي أسْـأَلُـكَ خَـيْرَ هـذا الـيَوْم،
+            فَـتْحَهُ، وَنَصْـرَهُ، وَنـورَهُ، وَبَـرَكَتَـهُ، وَهُـداهُ،
+            وَأَعـوذُ بِـكَ مِـنْ شَـرِّ ما فـيهِ وَشَـرِّ ما بَعْـدَه.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-23" preload="auto">
+                <source src="23.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-23"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Hemos amanecido y el dominio pertenece a Allah,
+            Señor de los mundos.
+            Oh Allah, te pido el bien de este día:
+            su apertura, su victoria, su luz, su bendición y su guía;
+            y me refugio en Ti del mal que hay en él
+            y del mal que viene después de él.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Asbahná wa asbaha al-mulku lilláhi rabbi al-‘álamín,
+            Allahumma inní as’aluka jaira hadha al-yawm,
+            fathahu wa nasrahu wa núrahu wa barakatahu wa hudáhu,
+            wa a‘údhu bika min sharri má fīhi wa sharri má ba‘dah.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(22)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(24)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثالث والعشرون -->
+
+    <!-- ================= الذكر 24 - الأذكار القصيرة ================= -->
+    <div class="page">
+        <div class="header">Dhikr corto</div>
+
+        <!-- ===== ذكر 1 ===== -->
+        <div class="arabic">
+            أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-1" preload="auto">
+                <source src="24-1.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-1"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Pido perdón a Allah y me arrepiento ante Él.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Astaghfiru Allah wa atúbu ilayh.
+        </div></div>
+        <div class="repeat">Repeticiones: 100 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,100)">+</button>
+            <div class="count">0 / 100</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 2 ===== -->
+        <div class="arabic">
+            سُبْحَانَ اللهِ وَبِحَمْدِهِ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-2" preload="auto">
+                <source src="24-2.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-2"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Glorificado sea Allah y alabado sea.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Subhána Allah wa bihamdih.
+        </div></div>
+        <div class="repeat">Repeticiones: 100 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,100)">+</button>
+            <div class="count">0 / 100</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 3 ===== -->
+        <div class="arabic">
+            اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-3" preload="auto">
+                <source src="24-3.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-3"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, bendice, concede paz y bendiciones a nuestro Profeta Muhammad.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma salli wa sallim wa bārik ‘alá nabiyyinā Muhammad.
+        </div></div>
+        <div class="repeat">Repeticiones: 10 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,10)">+</button>
+            <div class="count">0 / 10</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 4 ===== -->
+        <div class="arabic">
+            يَا رَبِّ ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ ، وَلِعَظِيمِ سُلْطَانِكَ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-4" preload="auto">
+                <source src="24-4.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-4"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Señor mío, a Ti pertenece toda la alabanza,
+            como corresponde a la majestad de Tu Rostro
+            y a la grandeza de Tu autoridad.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Yā rabbí, laka al-hamdu kamā yanbaghī li-jalāli wajhik
+            wa li-‘adhīmi sultānik.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,3)">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(23)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+        </div>
+
+    </div>
+
+    <!-- ================= أذكار المساء  ================= -->
+
+    <!-- ================= ذكر 1 ================= -->
+    <div class="page" data-section="tarde" data-max="1">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+
+            أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ<br>
+            اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.
+        </div>
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-1" preload="auto">
+                <source src="ELKURSI.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-1"
+                    onclick="toggleAudio(this)"
+                    style="
+      padding:12px 26px;
+      border:none;
+      border-radius:16px;
+      background:#2E7D32;
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+    ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+
+
+
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+
+            Allah, no hay divinidad excepto Él, el Viviente, el Sustentador.
+            No Le toman ni somnolencia ni sueño.
+            Suyo es cuanto hay en los cielos y cuanto hay en la tierra.
+            ¿Quién puede interceder ante Él sino con Su permiso?
+            Conoce lo que hay delante de ellos y lo que hay detrás de ellos,
+            y no abarcan nada de Su conocimiento excepto lo que Él quiere.
+            Su Trono se extiende sobre los cielos y la tierra,
+            y no Le pesa preservarlos.
+            Y Él es el Altísimo, el Inmenso.
+
+        </div></div>
+
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+
+            Allahu la ilaha illa huwa, al-háyyul-qayyúm.
+            La ta’judhuhu sinatun wa la naúm.
+            Lahu ma fis-samawáti wa ma fil-ard.
+            Man dhal-ladhí yashfa‘u ‘indahu illa bi idhnih.
+            Ya‘lamu ma bayna aydíhim wa ma jalfahum,
+            wa la yuhitúna bisháyin min ‘ilmihi illa bima sha’.
+            Wasi‘a kursíyuhu as-samawáti wal-ard,
+            wa la ya’úduhu hifdhuhuma,
+            wa huwa al-‘Aliyyul-‘Adhím.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+
+    </div>
+    <!-- نهاية page الذكر الأول -->
+
+
+    <!-- ================= ذكر 2 ================= -->
+    <div class="page" data-section="tarde" data-max="1">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+
+            أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ<br>
+            آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَّسِينَآ أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ.
+
+        </div>
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-1" preload="auto">
+                <source src="ELKURSI.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-1"
+                    onclick="toggleAudio(this)"
+                    style="
+      padding:12px 26px;
+      border:none;
+      border-radius:16px;
+      background:#2E7D32;
+      color:#fff;
+      font-size:16px;
+      cursor:pointer;
+    ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+
+
+
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+
+            Allah, no hay divinidad excepto Él, el Viviente, el Sustentador.
+            No Le toman ni somnolencia ni sueño.
+            Suyo es cuanto hay en los cielos y cuanto hay en la tierra.
+            ¿Quién puede interceder ante Él sino con Su permiso?
+            Conoce lo que hay delante de ellos y lo que hay detrás de ellos,
+            y no abarcan nada de Su conocimiento excepto lo que Él quiere.
+            Su Trono se extiende sobre los cielos y la tierra,
+            y no Le pesa preservarlos.
+            Y Él es el Altísimo, el Inmenso.
+
+        </div></div>
+
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+
+            Allahu la ilaha illa huwa, al-háyyul-qayyúm.
+            La ta’judhuhu sinatun wa la naúm.
+            Lahu ma fis-samawáti wa ma fil-ard.
+            Man dhal-ladhí yashfa‘u ‘indahu illa bi idhnih.
+            Ya‘lamu ma bayna aydíhim wa ma jalfahum,
+            wa la yuhitúna bisháyin min ‘ilmihi illa bima sha’.
+            Wasi‘a kursíyuhu as-samawáti wal-ard,
+            wa la ya’úduhu hifdhuhuma,
+            wa huwa al-‘Aliyyul-‘Adhím.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div>
+
+    <!-- نهاية page الذكر الثاني -->
+
+    <!-- ================= ذكر 3 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la tarde</div>
+
+
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ هُوَ ٱللَّهُ أَحَدٌ ﴿١﴾
+            ٱللَّهُ ٱلصَّمَدُ ﴿٢﴾
+            لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾
+            وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌ ﴿٤﴾
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-2" preload="auto">
+                <source src="ELEJLAS.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-2"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Di: Él es Allah, Uno. Allah es el Absoluto.
+                No engendra ni fue engendrado, y no hay nada comparable a Él.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Bismil-lāhi ar-Raḥmāni ar-Raḥīm.
+
+                Qul huwa Allāhu aḥad.
+                Allāhu aṣ-Ṣamad.
+                Lam yalid wa lam yūlad.
+                Wa lam yakun lahu kufuwan aḥad.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 veces</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+    </div>
+    <!-- نهاية page الذكر الثالث -->
+
+
+    <!-- ================= ذكر 4================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ﴿١﴾
+            مِن شَرِّ مَا خَلَقَ ﴿٢﴾
+            وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾
+            وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ ﴿٤﴾
+            وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾</div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-3" preload="auto">
+                <source src="ELFALAQ.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-3"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Di: Me refugio en el Señor del alba,
+            del mal de lo que ha creado,
+            del mal de la oscuridad cuando se extiende,
+            del mal de quienes soplan en los nudos,
+            y del mal del envidioso cuando envidia.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Bismillahi arrahmani arrahim.
+
+            Qul a‘udhu birabbi al-falaq.
+            Min sharri ma khalaq.
+            Wa min sharri ghasiqin idha waqab.
+            Wa min sharri an-naffathati fil-‘uqad.
+            Wa min sharri hasidin idha hasad.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(currentPage - 1)">Anterior</button><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+    </div>
+
+    <!-- نهاية page الذكر الرابع -->
+
+
+    <!-- ================= ذكر 5 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+            بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم<br>
+            قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ﴿١﴾
+            مَلِكِ ٱلنَّاسِ ﴿٢﴾
+            إِلَٰهِ ٱلنَّاسِ ﴿٣﴾
+            مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ﴿٤﴾
+            ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ﴿٥﴾
+            مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ﴿٦﴾</div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-4" preload="auto">
+                <source src="ELNAS.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-4"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Di: Me refugio en el Señor de la humanidad,
+            el Soberano de la humanidad,
+            el Dios de la humanidad,
+            del mal del susurrador que se retira,
+            que susurra en los corazones de las personas,
+            ya sea de los genios o de los seres humanos.
+
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Bismillahi arrahmani arrahim.
+
+            Qul a‘udhu birabbi an-nas.
+            Maliki an-nas.
+            Ilahi an-nas.
+            Min sharri al-waswasi al-khannas.
+            Alladhi yuwaswisu fi suduri an-nas.
+            Mina al-jinnati wa an-nas.
+
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav"><button onclick="show(currentPage - 1)">Anterior</button><button onclick="show(0)">🏠 Inicio</button><button onclick="show(currentPage + 1)">Siguiente</button></div>
+    </div>
+
+    <!-- نهاية page الذكر الخامس -->
+
+    <!-- ================= ذكر 6 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+            أَمْسَيْـنا وَأَمْسـى المـلكُ لله وَالحَمدُ لله ، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير ، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذهِ اللَّـيْلَةِ وَخَـيرَ ما بَعْـدَهـا ، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هـذهِ اللَّـيْلةِ وَشَرِّ ما بَعْـدَهـا ، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر ، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-5" preload="auto">
+                <source src="05.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-5"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Hemos amanecido y el dominio pertenece a Allah, y a Él es la alabanza.
+                No hay divinidad excepto Allah, Único, sin asociado.
+                Suyo es el reino y Suya es la alabanza, y Él tiene poder sobre todas las cosas.
+                Señor mío, te pido el bien que hay en este día y el bien que viene después de él,
+                y me refugio en Ti del mal que hay en este día y del mal que viene después de él.
+                Señor mío, me refugio en Ti de la pereza y de una mala vejez,
+                y me refugio en Ti del castigo del Fuego y del castigo de la tumba.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Asbahna wa asbaha al-mulku lillahi wal-hamdu lillah,
+                la ilaha illa Allah wahdahu la sharika lah,
+                lahu al-mulku wa lahu al-hamd wa huwa ‘ala kulli shay’in qadir.
+                Rabbi as’aluka khayra ma fi hadha al-yawm wa khayra ma ba‘dah,
+                wa a‘udhu bika min sharri ma fi hadha al-yawm wa sharri ma ba‘dah.
+                Rabbi a‘udhu bika minal-kasal wa su’i al-kibar,
+                rabbi a‘udhu bika min ‘adhabin fin-nar wa ‘adhabin fil-qabr.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السادس -->
+
+
+    <!-- ================= ذكر 7 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+
+            اللّهُـمَّ بِكَ أَمْسَـينا وَبِكَ أَصْـبَحْنا، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ الْمَصِيرُ.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-6" preload="auto">
+                <source src="06.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-6"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, por Ti hemos amanecido y por Ti anochecemos,
+                por Ti vivimos y por Ti morimos,
+                y a Ti será la resurrección.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma bika asbahná wa bika amsaynâ,
+                wa bika nahyá wa bika namút,
+                wa ilayka an-nushúr.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر السابع -->
+
+
+
+    <!-- ================= ذكر 8 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la tarde</div>
+        <div class="arabic">
+            اللّهُـمَّ ما أَمسى بي مِـنْ نِعْـمَةٍ أَو بِأَحَـدٍ مِـنْ خَلْـقِك ، فَمِـنْكَ وَحْـدَكَ لا شريكَ لَـك ، فَلَـكَ الْحَمْـدُ وَلَـكَ الشُّكْـر.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-7" preload="auto">
+                <source src="07.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-7"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, Tú eres mi Señor, no hay divinidad excepto Tú.
+                Oh Allah, cualquier bendición con la que haya amanecido,
+                ya sea en mí o en cualquiera de Tu creación,
+                proviene solo de Ti, sin asociado.
+                A Ti pertenece toda la alabanza y a Ti pertenece todo el agradecimiento.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma má asbaha bí min ni‘matin aw bi’ahadin min jalkik,
+                fa minka wahdaka la sharíka lak,
+                fa laka al-hamd wa laka ash-shukr.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر الثامن -->
+
+    <!-- ================= ذكر 9 ================= -->
+
+    <div class="page" data-max="4">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ إِنِّـي أَمسيتُ أُشْـهِدُك ، وَأُشْـهِدُ حَمَلَـةَ عَـرْشِـك ، وَمَلَائِكَتَكَ ، وَجَمـيعَ خَلْـقِك ، أَنَّـكَ أَنْـتَ اللهُ لا إلهَ إلاّ أَنْـتَ وَحْـدَكَ لا شَريكَ لَـك ، وَأَنَّ ُ مُحَمّـداً عَبْـدُكَ وَرَسـولُـك.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-8" preload="auto">
+                <source src="08.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-8"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, ciertamente he amanecido y te tomo por testigo,
+                y tomo por testigos a los portadores de Tu Trono,
+                a Tus ángeles y a toda Tu creación,
+                de que Tú eres Allah, no hay divinidad excepto Tú,
+                Único, sin asociado,
+                y que Muhammad es Tu siervo y Tu Mensajero.
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma inní asbahtu ush-hiduka,
+                wa ush-hidu hamalata ‘arshik,
+                wa mala’ikatak,
+                wa yamí‘a jalkik,
+                annaka anta Allahu la ilaha illa anta,
+                wahdaka la sharíka lak,
+                wa anna Muhammadan ‘abduka wa rasúluka.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 4 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 4</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+    </div> <!-- نهاية page الذكر التاسع -->
+
+
+    <!-- ================= ذكر 10 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ ، خَلَقْتَنـي وَأَنا عَبْـدُك ، وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت ، أَعـوذُبِكَ مِنْ شَـرِّ ما صَنَـعْت ، أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفـِرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ .
+        </div>
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-9" preload="auto">
+                <source src="09.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-9"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, Tú eres mi Señor, no hay divinidad excepto Tú.
+                Tú me creaste y yo soy Tu siervo.
+                Permanezco fiel a Tu pacto y a Tu promesa en la medida de mis capacidades.
+                Me refugio en Ti del mal que he cometido.
+                Reconozco ante Ti Tus bendiciones sobre mí y reconozco mis pecados,
+                así que perdóname, pues nadie perdona los pecados excepto Tú.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma anta rabbí, la ilaha illa anta,
+                jalaqtaní wa aná ‘abduk,
+                wa aná ‘alá ‘ahdika wa wa‘dika ma istata‘t,
+                a‘udhu bika min sharri ma sana‘t,
+                abú’u laka bini‘matika ‘alayya wa abú’u bidhanbí,
+                faghfir lí fa’innahu la yaghfiru adh-dhunúba illa anta.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر العاشر -->
+
+    <!-- ================= ذكر 11 ================= -->
+
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في الدُّنْـيا وَالآخِـرَة ، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في ديني وَدُنْـيايَ وَأهْـلي وَمالـي ، اللّهُـمَّ اسْتُـرْ عـوْراتي وَآمِـنْ رَوْعاتـي ، اللّهُـمَّ احْفَظْـني مِن بَـينِ يَدَيَّ وَمِن خَلْفـي وَعَن يَمـيني وَعَن شِمـالي ، وَمِن فَوْقـي ، وَأَعـوذُ بِعَظَمَـتِكَ أَن أُغْـتالَ مِن تَحْتـي.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-10" preload="auto">
+                <source src="10.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-10"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, te pido el perdón y el bienestar en esta vida y en la otra.
+                Oh Allah, te pido el perdón y el bienestar en mi religión, en mi vida mundanal, en mi familia y en mis bienes.
+                Oh Allah, cubre mis faltas y tranquiliza mis temores.
+                Oh Allah, protégeme por delante de mí y por detrás, por mi derecha y por mi izquierda, y por encima de mí;
+                y me refugio en Tu grandeza de ser destruido desde debajo de mí.
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma inní as’aluka al-‘afwa wa al-‘áfiyata fid-dunyá wal-ájira,
+                Allahumma inní as’aluka al-‘afwa wa al-‘áfiyata fī dīnī wa dunyáya wa ahlí wa málī,
+                Allahumma ustur ‘awrátī wa ámin raw‘átī,
+                Allahumma ihfadhní min bayni yadayya wa min jalfī,
+                wa ‘an yamíní wa ‘an shimálī wa min fawqī,
+                wa a‘údhu bi‘adhámatika an ughtála min tahtī.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 1 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 1</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر الحادي عشر -->
+
+
+
+    <!-- ================= ذكر 12 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ عافِـني في بَدَنـي ، اللّهُـمَّ عافِـني في سَمْـعي ، اللّهُـمَّ عافِـني في بَصَـري ، لا إلهَ إلاّ أَنْـتَ.
+
+            اللّهُـمَّ إِنّـي أَعـوذُ بِكَ مِنَ الْكُـفر ، وَالفَـقْر ، وَأَعـوذُ بِكَ مِنْ عَذابِ القَـبْر ، لا إلهَ إلاّ أَنْـتَ.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-11" preload="auto">
+                <source src="11.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-11"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Allah, concédeme bienestar en mi cuerpo.
+                Oh Allah, concédeme bienestar en mi oído.
+                Oh Allah, concédeme bienestar en mi vista.
+                No hay divinidad excepto Tú.
+
+                Oh Allah, me refugio en Ti de la incredulidad y de la pobreza,
+                y me refugio en Ti del castigo de la tumba.
+                No hay divinidad excepto Tú.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Allahumma ‘áfiní fī badaní,
+                Allahumma ‘áfiní fī sam‘í,
+                Allahumma ‘áfiní fī basarí,
+                la ilaha illa anta.
+
+                Allahumma inní a‘údhu bika mina al-kufr wa al-faqr,
+                wa a‘údhu bika min ‘adhábi al-qabr,
+                la ilaha illa anta.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثاني عشر -->
+
+    <!-- ================= ذكر 13 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَـرْفَةَ عَيْنٍ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-12" preload="auto">
+                <source src="12.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-12"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Oh Viviente, oh Sustentador, por Tu misericordia busco auxilio.
+                Corrige para mí todos mis asuntos
+                y no me abandones a mí mismo ni siquiera por el parpadeo de un ojo.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Yá Háyyu yá Qayyúm,
+                birahmatika astaghíth,
+                aslih lí sha’ní kullah,
+                wa la takilní ilá nafsí tarfata ‘ayn.
+
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثالث عشر -->
+
+    <!-- ================= ذكر 14 ================= -->
+
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+            بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-13" preload="auto">
+                <source src="13.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-13"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                En el nombre de Allah, con cuyo Nombre nada puede causar daño en la tierra ni en el cielo, y Él es el Omnioyente, el Omnisciente.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Bismil-lahi alladhí la yadúrru ma‘a ismihi sháy’un fil-ardi wa la fis-samá’, wa huwa as-samí‘u al-‘alím.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+
+
+    </div> <!-- نهاية page الذكر الرابع عشر -->
+
+
+    <!-- ================= ذكر 15 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ صلى الله عليه وسلم نَبِيّـاً.
+        </div>
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-14" preload="auto">
+                <source src="14.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-14"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+
+        <div class="section">
+            <div class="label">Traducción</div>
+            <div class="text">
+                Estoy complacido con Allah como mi Señor,
+                con el Islam como mi religión,
+                y con Muhammad —que Allah le bendiga y le conceda paz— como mi Profeta.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="label">Pronunciación</div>
+            <div class="text">
+                Radítu billáhi rabban,
+                wa bil-islámi dínan,
+                wa bi-Muhámmadin salla Allahu ‘alayhi wa sallama nabíyyan.
+            </div>
+        </div>
+
+        <div class="repeat">Repeticiones: 3 vez</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الخامس عشر -->
+
+    <!-- ================= ذكر 16 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            سُبْحـانَ اللهِ وَبِحَمْـدِهِ عَدَدَ خَلْـقِه ، وَرِضـا نَفْسِـه ، وَزِنَـةَ عَـرْشِـه ، وَمِـدادَ كَلِمـاتِـه.
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-15" preload="auto">
+                <source src="15.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-15"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Glorificado sea Allah y alabado sea,
+            tantas veces como el número de Su creación,
+            conforme a Su complacencia,
+            con el peso de Su Trono,
+            y con la extensión de Sus palabras.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Subhána Allahi wa bihamdih,
+            ‘adada jalkih,
+            wa ridá nafsih,
+            wa zinata ‘arshih,
+            wa midáda kalimátih.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السادس عشر -->
+
+    <!-- ================= ذكر 17 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-16" preload="auto">
+                <source src="16.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-16"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, te pido un conocimiento beneficioso, un sustento bueno y obras aceptadas.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inní as’aluka ‘ilman náfi‘an,
+            wa rizqan táyyiban,
+            wa ‘amalan mutaqábbalan.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر السابع عشر -->
+
+
+    <!-- ================= ذكر 18 ================= -->
+    <div class="page" data-max="7">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-17" preload="auto">
+                <source src="17.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-17"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Allah me es suficiente; no hay divinidad excepto Él.
+            En Él confío, y Él es el Señor del Trono Majestuoso.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Hasbiyalláhu lá iláha illá huwa,
+            ‘aláihi tawakkáltu,
+            wa huwa rabbu al-‘árshi al-‘adhím.
+        </div></div>
+        <div class="repeat">Repeticiones: 7 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 7</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثامن عشر -->
+
+
+    <!-- ================= ذكر 19 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَعـوذُ بِكَلِمـاتِ اللّهِ التّـامّـاتِ مِنْ شَـرِّ ما خَلَـق.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-18" preload="auto">
+                <source src="18.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-18"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Me refugio en las palabras perfectas de Allah
+            del mal de todo lo que Él ha creado.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            A‘údhu bi kalimáti-lláhi at-támmáti
+            min sharri má jalaq.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر التاسع عشر -->
+
+    <!-- ================= ذكر 20 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَمْسَيْنَا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-19" preload="auto">
+                <source src="19.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-19"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Hemos amanecido sobre la fitrah del Islam,
+            sobre la palabra del monoteísmo,
+            sobre la religión de nuestro Profeta Muhammad ﷺ,
+            y sobre la religión de nuestro padre Ibrahim,
+            inclinados al monoteísmo, musulmanes,
+            y no de los asociadores.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Asbahná ‘alá fitrati al-islám,
+            wa ‘alá kalimati al-ijlás,
+            wa ‘alá díni nabiyyiná Muhammad ﷺ,
+            wa ‘alá millati abíná Ibráhíma hanífan musliman
+            wa má kána mina al-mushrikín.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر العشرون -->
+
+    <!-- ================= ذكر 21 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللّهُـمَّ عالِـمَ الغَـيْبِ وَالشّـهادَةِ فاطِـرَ السّماواتِ وَالأرْضِ رَبَّ كـلِّ شَـيءٍ وَمَليـكَه ، أَشْهَـدُ أَنْ لا إِلـهَ إِلاّ أَنْت ، أَعـوذُ بِكَ مِن شَـرِّ نَفْسـي وَمِن شَـرِّ الشَّيْـطانِ وَشِرْكِهِ ، وَأَنْ أَقْتَـرِفَ عَلـى نَفْسـي سوءاً أَوْ أَجُـرَّهُ إِلـى مُسْـلِم.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-20" preload="auto">
+                <source src="20.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-20"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, Conocedor de lo oculto y de lo visible,
+            Creador de los cielos y de la tierra,
+            Señor y Dueño de todo.
+            Atestiguo que no hay divinidad excepto Tú.
+            Me refugio en Ti del mal de mi propia alma
+            y del mal de Shaytán y de su incitación al politeísmo,
+            y de cometer un mal contra mí mismo
+            o arrastrarlo hacia un musulmán.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma ‘álima al-ghaybi wa ash-shahádah,
+            fátira as-samawáti wal-ard,
+            rabba kulli sháy’in wa malíkah,
+            ash-hadu an la ilaha illa anta,
+            a‘údhu bika min sharri nafsí
+            wa min sharri ash-shaytáni wa shirkih,
+            wa an aqtarifa ‘alá nafsí sú’an
+            aw ajurrahu ilá muslim.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الحادي و العشرون -->
+
+    <!-- ================= ذكر 22 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ،
+            وَأَعُوذُ بِكَ مِنْ الْعَجْزِ وَالْكَسَلِ،
+            وَأَعُوذُ بِكَ مِنْ الْجُبْنِ وَالْبُخْلِ،
+            وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ،
+            وَقَهْرِ الرِّجَالِ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-21" preload="auto">
+                <source src="21.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-21"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, me refugio en Ti del agobio y la tristeza,
+            y me refugio en Ti de la incapacidad y la pereza,
+            y me refugio en Ti de la cobardía y la avaricia,
+            y me refugio en Ti del peso de las deudas
+            y de la opresión de los hombres.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inní a‘údhu bika mina al-hammi wa al-hazan,
+            wa a‘údhu bika mina al-‘ajzi wa al-kasal,
+            wa a‘údhu bika mina al-jubni wa al-bukhl,
+            wa a‘údhu bika min ghalabati ad-dayn,
+            wa qahri ar-rijál.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثاني والعشرون -->
+
+    <!-- ================= ذكر 23 ================= -->
+    <div class="page" data-max="3">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ أَنْ نُشْرِكَ بِكَ شَيْئًا نَعْلَمُهُ،
+            وَنَسْتَغْفِرُكَ لِمَا لَا نَعْلَمُهُ.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-22" preload="auto">
+                <source src="22.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-22"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, nos refugiamos en Ti de asociar contigo algo que sabemos,
+            y te pedimos perdón por aquello que no sabemos.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma inná na‘údhu bika min an nushrika bika shay’an na‘lamuh,
+            wa nastaghfiruka limá la na‘lamuh.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 3</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الثالث والعشرون -->
+
+    <!-- ================= ذكر 24 ================= -->
+    <div class="page" data-max="1">
+        <div class="header">Dhikr de la mañana</div>
+        <div class="arabic">
+
+            أَمْسَيْنا وَأَمْسَى الْمُلْكُ للهِ رَبِّ الْعَالَمَيْنِ، اللَّهُمَّ إِنَّي أسْأَلُكَ خَيْرَ هَذَه اللَّيْلَةِ فَتْحَهَا ونَصْرَهَا، ونُوْرَهَا وبَرَكَتهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فيهِا وَشَرَّ مَا بَعْدَهَا.
+
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-23" preload="auto">
+                <source src="23.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-23"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Hemos amanecido y el dominio pertenece a Allah,
+            Señor de los mundos.
+            Oh Allah, te pido el bien de este día:
+            su apertura, su victoria, su luz, su bendición y su guía;
+            y me refugio en Ti del mal que hay en él
+            y del mal que viene después de él.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Asbahná wa asbaha al-mulku lilláhi rabbi al-‘álamín,
+            Allahumma inní as’aluka jaira hadha al-yawm,
+            fathahu wa nasrahu wa núrahu wa barakatahu wa hudáhu,
+            wa a‘údhu bika min sharri má fīhi wa sharri má ba‘dah.
+        </div></div>
+        <div class="repeat">Repeticiones: 1 vez</div>
+        <div class="counter"><button onclick="inc()">+</button><div class="count">0 / 1</div><div class="done"></div></div>
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div> <!-- نهاية page الذكر الرابع والعشرون -->
+
+    <!-- ================= الذكر 25 - الأذكار القصيرة ================= -->
+    <div class="page">
+        <div class="header">Dhikr corto</div>
+
+        <!-- ===== ذكر 1 ===== -->
+        <div class="arabic">
+            أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-1" preload="auto">
+                <source src="24-1.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-1"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Pido perdón a Allah y me arrepiento ante Él.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Astaghfiru Allah wa atúbu ilayh.
+        </div></div>
+        <div class="repeat">Repeticiones: 100 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,100)">+</button>
+            <div class="count">0 / 100</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 2 ===== -->
+        <div class="arabic">
+            سُبْحَانَ اللهِ وَبِحَمْدِهِ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-2" preload="auto">
+                <source src="24-2.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-2"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Glorificado sea Allah y alabado sea.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Subhána Allah wa bihamdih.
+        </div></div>
+        <div class="repeat">Repeticiones: 100 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,100)">+</button>
+            <div class="count">0 / 100</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 3 ===== -->
+        <div class="arabic">
+            اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-3" preload="auto">
+                <source src="24-3.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-3"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Allah, bendice, concede paz y bendiciones a nuestro Profeta Muhammad.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Allahumma salli wa sallim wa bārik ‘alá nabiyyinā Muhammad.
+        </div></div>
+        <div class="repeat">Repeticiones: 10 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,10)">+</button>
+            <div class="count">0 / 10</div>
+            <div class="done"></div>
+        </div>
+
+        <hr>
+
+        <!-- ===== ذكر 4 ===== -->
+        <div class="arabic">
+            يَا رَبِّ ، لَكَ الْحَمْدُ كَمَا يَنْبَغِي لِجَلَالِ وَجْهِكَ ، وَلِعَظِيمِ سُلْطَانِكَ
+        </div>
+
+        <!-- 🔊 الصوت -->
+        <div style="text-align:center; margin-bottom:22px">
+
+            <audio id="audio-24-4" preload="auto">
+                <source src="24-4.mp3" type="audio/mpeg">
+            </audio>
+
+            <button
+                    class="audio-btn"
+                    data-audio="audio-24-4"
+                    onclick="toggleAudio(this)"
+                    style="
+                padding:12px 26px;
+                border:none;
+                border-radius:16px;
+                background:#2E7D32;
+                color:#fff;
+                font-size:16px;
+                cursor:pointer;
+            ">
+                🔊 Escuchar
+            </button>
+
+        </div>
+        <!-- 🔊 نهاية الصوت -->
+
+        <div class="section"><div class="label">Traducción</div><div class="text">
+            Oh Señor mío, a Ti pertenece toda la alabanza,
+            como corresponde a la majestad de Tu Rostro
+            y a la grandeza de Tu autoridad.
+        </div></div>
+        <div class="section"><div class="label">Pronunciación</div><div class="text">
+            Yā rabbí, laka al-hamdu kamā yanbaghī li-jalāli wajhik
+            wa li-‘adhīmi sultānik.
+        </div></div>
+        <div class="repeat">Repeticiones: 3 veces</div>
+        <div class="counter">
+            <button onclick="incLocal(this,3)">+</button>
+            <div class="count">0 / 3</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+        </div>
+
+    </div>
+
+    <!-- نهاية page الذكر الخامس والعشرون -->
+
+    <!-- ================= أذكار قبل النوم  ================= -->
+
+    <!-- ================= أذكار بعد الصلاة ================= -->
+
+    <div class="page" data-section="salat" data-max="33">
+
+        <div class="header">Dhikr después de la salat</div>
+
+        <div class="arabic">
+            سُبْحَانَ اللَّهِ
+        </div>
+
+        <div class="repeat">Repeticiones: 33 veces</div>
+
+        <div class="counter">
+            <button onclick="inc()">+</button>
+            <div class="count">0 / 33</div>
+            <div class="done"></div>
+        </div>
+
+        <div class="nav">
+            <button onclick="show(currentPage - 1)">Anterior</button>
+            <button onclick="show(0)">🏠 Inicio</button>
+            <button onclick="show(currentPage + 1)">Siguiente</button>
+        </div>
+
+    </div>
+
+<!-- ===== صفحة السبحة الإلكترونية ===== -->
+<div class="page" id="tasbihPage">
+    <div class="header">
+    <div class="tasbih-title-ar">السبحة الإلكترونية</div>
+    <div class="tasbih-title-es">Tasbih Digital</div>
+</div>
+
+
+    <div class="tasbih-counter">
+        <div id="tasbihNumber">0</div>
+        <button onclick="incTasbih()">+</button>
+        <button class="reset" onclick="resetTasbih()">
+  تصفير<br>
+  <small>Reiniciar</small>
+</button>
+
+    </div>
+<!-- الذكر النشط -->
+<div class="active-dhikr" id="activeDhikr">
+  
+</div>
+<!-- بطاقات الأذكار -->
+<div class="dhikr-list">
+
+  <button onclick="selectDhikr(this, `سُبْحَانَ اللَّهِ وَبِحَمْدِهِ<br>سُبْحَانَ اللَّهِ الْعَظِيمِ`)">
+  سُبْحَانَ اللَّهِ وَبِحَمْدِهِ<br>
+  سُبْحَانَ اللَّهِ الْعَظِيمِ
+<div class='lat'>Subḥān Allāhi wa biḥamdih</div>
+<div class='lat'>Subḥān Allāh al-ʿAẓīm</div>
+</button>
+
+
+  <button onclick="selectDhikr(this, `سُبْحـانَ اللهِ وَبِحَمْـدِهِ`)">
+  سُبْحـانَ اللهِ وَبِحَمْـدِهِ
+</button>
+
+
+  <button onclick="selectDhikr(this, `لَا إلَه إلّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءِ قَدِيرِ`)">
+  لَا إلَه إلّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءِ قَدِيرِ
+</button>
+
+
+
+  <button onclick="selectDhikr(this, `أسْتَغْفِرُ اللهَ العَظِيمَ الَّذِي لاَ إلَهَ إلاَّ هُوَ، الحَيُّ القَيُّومُ، وَأتُوبُ إلَيهِ`)">
+  أسْتَغْفِرُ اللهَ العَظِيمَ الَّذِي لاَ إلَهَ إلاَّ هُوَ، الحَيُّ القَيُّومُ، وَأتُوبُ إلَيهِ
+</button>
+
+
+  <button onclick="selectDhikr(this, `لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ`)">
+  لا حَوْلَ وَلا قُوَّةَ إِلا بِاللَّهِ
+</button>
+
+<button onclick="selectDhikr(this, `الْحَمْدُ للّهِ رَبِّ الْعَالَمِينَ`)">
+  الْحَمْدُ للّهِ رَبِّ الْعَالَمِينَ
+</button>
+
+
+
+  <button onclick="selectDhikr(this, `اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد.`)">
+  اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد.
+</button>
+
+
+</div>
+
+    <div class="nav">
+        <button onclick="show(0)">🏠 Inicio</button>
+    </div>
+</div>
+
+
+    <script>
+        const pages = document.querySelectorAll(".page");
+        let currentPage = 0;
+        let currentSection = null;
+        let counts = {};
+
+        function show(i){
+          stopAllAudio();
+          pages.forEach(p=>p.classList.remove("active"));
+          pages[i].classList.add("active");
+          currentPage = i;
+        if (pages[i].dataset.section) {
+            currentSection = pages[i].dataset.section;
+          }
+
+          updateCounter();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function inc(){
+          const page = pages[currentPage];
+          const max = parseInt(page.dataset.max);
+          if(!max) return;
+          if(!counts[currentPage]) counts[currentPage] = 0;
+          if(counts[currentPage] < max){
+            counts[currentPage]++;
+          }
+          updateCounter();
+        }
+
+        function incLocal(btn, max){
+          let counter = btn.parentElement;
+          let countEl = counter.querySelector(".count");
+          let doneEl = counter.querySelector(".done");
+          let current = parseInt(countEl.innerText.split(" / ")[0]);
+          if(current < max){
+            current++;
+            countEl.innerText = current + " / " + max;
+            if(current === max){
+              doneEl.innerText = "✓ Dhikr completado";
+            }
+          }
+        }
+
+        function updateCounter(){
+          const page = pages[currentPage];
+          const max = page.dataset.max;
+          if(!max) return;
+          const countEl = page.querySelector(".count");
+          const doneEl = page.querySelector(".done");
+          const val = counts[currentPage] || 0;
+          countEl.innerText = val + " / " + max;
+          doneEl.innerText = val == max ? "✓ Dhikr completado" : "";
+        }
+
+        let currentAudio = null;
+
+        function stopAllAudio(){
+          document.querySelectorAll("audio").forEach(a=>{
+            a.pause();
+            a.currentTime = 0;
+          });
+          document.querySelectorAll(".audio-btn").forEach(b=>{
+            b.innerText = "🔊 Escuchar";
+          });
+          currentAudio = null;
+        }
+
+        function toggleAudio(btn){
+          const audio = document.getElementById(btn.dataset.audio);
+          if(!audio) return;
+
+          if(currentAudio && currentAudio !== audio){
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+          }
+
+          if(audio.paused){
+            audio.play();
+            btn.innerText = "⏸ Pausar";
+            currentAudio = audio;
+          }else{
+            audio.pause();
+            btn.innerText = "▶ Reanudar";
+          }
+
+          audio.onended = ()=>btn.innerText="🔊 Escuchar";
+        }
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const shareBtn = document.getElementById("shareBtn");
+          if (!shareBtn) return;
+
+          shareBtn.addEventListener("click", async () => {
+
+            const shareText =
+              "تطبيق أذكار 🌿\n" +
+              "بسيط ونافع لذكر الله يوميًا\n\n" +
+              "حمّل التطبيق من هنا:\n" +
+              "https://example.com/adhkar";
+
+            // Web Share API (Mobile supported browsers)
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: "Adhkar",
+                  text: shareText
+                });
+                return;
+              } catch (e) {
+                // المستخدم أغلق المشاركة
+              }
+            }
+
+            // 🔁 Fallback للموبايل (مضمون)
+            try {
+              await navigator.clipboard.writeText(shareText);
+              alert("تم نسخ رابط التطبيق، يمكنك لصقه ومشاركته");
+            } catch {
+              alert(shareText);
+            }
+
+          });
+        });
+    </script>
+
+    <script>
+        let currentAudio = null;
+        let currentBtn = null;
+
+        function toggleAudio(btn) {
+          const audioId = btn.getAttribute("data-audio");
+          const audio = document.getElementById(audioId);
+
+          // إيقاف أي صوت آخر
+          if (currentAudio && currentAudio !== audio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+            if (currentBtn) {
+              currentBtn.textContent = "🔊 Escuchar";
+            }
+          }
+
+          // تشغيل / إيقاف الصوت الحالي
+          if (audio.paused) {
+            audio.play();
+            btn.textContent = "⏸ Pausar";
+            currentAudio = audio;
+            currentBtn = btn;
+          } else {
+            audio.pause();
+            btn.textContent = "🔊 Escuchar";
+            currentAudio = null;
+            currentBtn = null;
+          }
+
+          // عند انتهاء الصوت
+          audio.onended = () => {
+            btn.textContent = "🔊 Escuchar";
+            currentAudio = null;
+            currentBtn = null;
+          };
+        }
+    </script>
+    <script>
+        function goManana(){
+          const i = [...pages].findIndex(p => p.dataset.section === "manana");
+          if (i !== -1) show(i);
+        }
+
+        function goTarde(){
+          const i = [...pages].findIndex(p => p.dataset.section === "tarde");
+          if (i !== -1) show(i);
+        }
+    </script>
+
+    <script>
+        function goSalat(){
+          const i = [...pages].findIndex(
+            p => p.dataset.section === "salat"
+          );
+          if (i !== -1) show(i);
+        }
+    </script>
+    
+   
+<script>
+let tasbihCount = 0;
+
+function goTasbih(){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('tasbihPage').classList.add('active');
+}
+
+function incTasbih(){
+  tasbihCount++;
+  document.getElementById('tasbihNumber').innerText = tasbihCount;
+}
+
+function resetTasbih(){
+  tasbihCount = 0;
+  document.getElementById('tasbihNumber').innerText = 0;
+}
+</script>
+<script>
+function selectDhikr(btn, text){
+  document.getElementById('activeDhikr').innerHTML = text;
+
+  document.querySelectorAll('.dhikr-list button')
+    .forEach(b => b.classList.remove('active'));
+
+  btn.classList.add('active');
+}
+</script>
+<script>
+function toggleDark(){
+  document.body.classList.toggle('dark');
+
+  const isDark = document.body.classList.contains('dark');
+  const btn = document.getElementById('darkToggle');
+
+  btn.textContent = isDark ? '☀️' : '🌙';
+
+  localStorage.setItem('darkMode', isDark);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('darkMode') === 'true';
+  const btn = document.getElementById('darkToggle');
+
+  if(saved){
+    document.body.classList.add('dark');
+    btn.textContent = '☀️';
+  }
+});
+</script>
+<script>
+function toggleTheme(){
+  const body = document.body;
+  const btn = document.getElementById('darkToggle');
+
+  body.classList.toggle('dark');
+
+  const isDark = body.classList.contains('dark');
+  btn.textContent = isDark ? '☀️' : '🌙';
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  
+
+  const morningBtn = document.getElementById("morningBtn");
+  const eveningBtn = document.getElementById("eveningBtn");
+  const hint = document.getElementById("timeHint");
+
+  if (!morningBtn || !eveningBtn || !hint) return;
+
+  // نعيد الضبط
+  morningBtn.classList.remove("active");
+  eveningBtn.classList.remove("active");
+  hint.innerHTML = "";
+
+  
+  
+});
+</script>
+
+<!--
+====================================================
+📦 تحميل مكتبة Adhan.js
+----------------------------------------------------
+📌 وظيفة الكود:
+- توفير دوال حساب أوقات الصلاة (فجر، ظهر، عصر، مغرب، عشاء)
+- الاعتماد على الحساب الفلكي الحقيقي
+- دعم جميع دول العالم وفصول السنة
+
+📍 مكان وضع الكود:
+- قبل وسم </body>
+- قبل سكربت التوصيات مباشرة
+====================================================
+-->
+<script src="https://unpkg.com/adhan@4.4.3/dist/adhan.umd.js"></script>
+
+<script>
+/*
+====================================================
+🕊️ Adhkar Recommendation Engine
+----------------------------------------------------
+📌 وظيفة الكود:
+- تفعيل زر أذكار الصباح أو المساء تلقائيًا
+- عرض رسالة توضيحية للمستخدم حسب الوقت الحالي
+- الاعتماد على أوقات الصلاة الفعلية (وليس ساعات ثابتة)
+
+📖 القاعدة الشرعية:
+- الصباح: بعد الفجر إلى الزوال
+- المساء: بعد العصر إلى الغروب
+- يجوز الذكر في أي وقت خارج هذه الفترات
+
+📍 المتطلبات:
+- مكتبة Adhan.js
+- تفعيل الموقع الجغرافي للمستخدم
+
+📍 مكان وضع الكود:
+- بعد تحميل مكتبة Adhan.js
+- قبل وسم </body>
+====================================================
+*/
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  // عناصر الواجهة
+  const morningBtn = document.getElementById("morningBtn");
+  const eveningBtn = document.getElementById("eveningBtn");
+  const hint = document.getElementById("timeHint");
+
+  if (!morningBtn || !eveningBtn || !hint) return;
+
+  // إعادة ضبط حالة الواجهة
+  function resetUI() {
+    morningBtn.classList.remove("active");
+    eveningBtn.classList.remove("active");
+    hint.innerHTML = "";
+  }
+
+  resetUI();
+
+  // طلب الموقع الجغرافي من المستخدم
+  navigator.geolocation.getCurrentPosition(
+    position => {
+
+      const latitude  = position.coords.latitude;
+      const longitude = position.coords.longitude;
+      const today = new Date();
+
+      // إعداد طريقة حساب أوقات الصلاة
+      const params = adhan.CalculationMethod.MuslimWorldLeague();
+      params.madhab = adhan.Madhab.Shafi;
+
+      const prayerTimes = new adhan.PrayerTimes(
+        { latitude, longitude },
+        today,
+        params
+      );
+
+// 🧪 اختبار يدوي: وقت بعد العصر بـ 10 دقائق
+const now = asr + (10 * 60 * 1000);
+
+      const fajr    = prayerTimes.fajr.getTime();
+      const dhuhr   = prayerTimes.dhuhr.getTime();
+      const asr     = prayerTimes.asr.getTime();
+      const maghrib = prayerTimes.maghrib.getTime();
+
+console.log("TEST MODE ACTIVE");
+console.log("Asr Time:", new Date(asr));
+console.log("Now Time:", new Date(now));
+      // 🌅 أذكار الصباح
+      if (now >= fajr && now < dhuhr) {
+
+        morningBtn.classList.add("active");
+        hint.innerHTML = `
+          <div class="hint-ar">☀️ هذا وقت أذكار الصباح</div>
+          <div class="hint-es">☀️ Se recomiendan los adhkar de la mañana</div>
+        `;
+      }
+
+      // 🌙 أذكار المساء
+      else if (now >= asr && now < maghrib) {
+
+        eveningBtn.classList.add("active");
+        hint.innerHTML = `
+          <div class="hint-ar">🌙 هذا وقت أذكار المساء</div>
+          <div class="hint-es">🌙 Se recomiendan los adhkar de la tarde</div>
+        `;
+      }
+
+      // 🌿 خارج وقت التوصية
+      else {
+        hint.innerHTML = `
+          <div class="hint-ar">يمكنك الذكر في أي وقت 🌿</div>
+          <div class="hint-es">Puedes hacer dhikr en cualquier momento</div>
+        `;
+      }
+
+    },
+    () => {
+      // في حال رفض إذن الموقع
+      hint.innerHTML = `
+        <div class="hint-ar">يرجى تفعيل الموقع لتحديد وقت الأذكار بدقة</div>
+        <div class="hint-es">Activa la ubicación para calcular el tiempo correctamente</div>
+      `;
+    }
+  );
+
+});
+</script>
+
+</body>
+</html>
+
